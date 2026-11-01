@@ -9,7 +9,7 @@
 #include <stdlib.h>
 #include <string.h>
 
-// helper
+// helper function
 char *morph_dash(char *in) {
   if (in == NULL)
     return NULL;
