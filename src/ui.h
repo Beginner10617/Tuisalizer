@@ -8,6 +8,8 @@
 #include <SDL.h>
 #include <complex.h>
 #include <stdint.h>
+
+typedef enum { COLORED, UNCOLORED } COLOR_MODE;
 enum { FOCUS_NORMAL, FOCUS_QUEUE, FOCUS_ADD, FOCUS_QUIT };
 typedef enum {
   PLAYER_STOPPED,
@@ -41,6 +43,7 @@ typedef struct {
   playback_mode p_mode;
   track current_track;
   int loop_mode;
+  COLOR_MODE clr_mode;
 
   // queue window
   size_t current_queue_selection;

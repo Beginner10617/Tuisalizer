@@ -27,6 +27,7 @@ Tuisalizer combines SDL2 and FFmpeg for audio playback and decoding with a custo
 | `←` / `→` | Seek backward / forward |
 | `↑` / `↓` | Adjust volume |
 | `A` | Add tracks and playlists |
+| `C` | Toggle colors of visualization |
 | `V` | Toggle visualizer |
 | `L` | Toggle looping |
 | `I` | Open queue |

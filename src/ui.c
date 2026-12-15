@@ -119,6 +119,7 @@ int ui_init(UI_state *ui) {
   ui->bar_count = 110;
   ui->max_height = 34;
   assert(ui->pcm_buf && ui->bar_height && ui->bar_clr);
+  ui->clr_mode = COLORED;
 
   // colors
   const uint8_t colors[][3] = {
@@ -180,6 +181,10 @@ void ui_update(UI_state *ui) {
     case 'L':
       ui->loop_mode = (1 + ui->loop_mode) % 3;
       Buttons[BUTTON_INDEX_LOOP].mode = ui->loop_mode;
+      break;
+    case 'C':
+    case 'c':
+      ui->clr_mode = !ui->clr_mode;
       break;
     case 'V':
     case 'v':
@@ -525,8 +530,13 @@ void ui_render(UI_state *ui) {
     for (int i = 1; i < ui->bar_count && ui->visualizer_enabled; i++) {
       int colm = 2 + i;
       int height = ui->bar_height[i];
-      set_color_fg(ui->bar_clr[i], &ui->window);
-      set_color_bg(ui->bar_clr[i], &ui->window);
+      if (ui->clr_mode == COLORED) {
+        set_color_fg(ui->bar_clr[i], &ui->window);
+        set_color_bg(ui->bar_clr[i], &ui->window);
+      } else {
+        set_color_fg(WHITE, &ui->window);
+        set_color_bg(WHITE, &ui->window);
+      }
       for (int j = 0; j < height / 2; j++) {
         move_cursor(SCREEN_HEIGHT - 10 - j, colm, &ui->window);
         write_char(' ', &ui->window);
